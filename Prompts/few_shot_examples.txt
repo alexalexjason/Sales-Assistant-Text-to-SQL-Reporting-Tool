@@ -1,0 +1,58 @@
+Example 1
+Question: How many orders did each shipping method handle in 2023, and what was the average freight charge?
+Plan: Count the orders in Sales.SalesOrderHeader placed in 2023 and average their Freight, grouped by shipping method. Join Purchasing.ShipMethod on ShipMethodID for the method's name. One row per shipping method, busiest first.
+Assumptions: none
+SQL:
+SELECT sm.Name AS ShipMethod,
+       COUNT(*) AS Orders,
+       AVG(h.Freight) AS AvgFreight
+FROM Sales.SalesOrderHeader AS h
+JOIN Purchasing.ShipMethod AS sm ON sm.ShipMethodID = h.ShipMethodID
+WHERE h.OrderDate >= '2023-01-01' AND h.OrderDate < '2024-01-01'
+GROUP BY sm.Name
+ORDER BY Orders DESC
+
+Example 2
+Question: Which special offers were running on July 1, 2024, and how big was each discount?
+Plan: Read Sales.SpecialOffer and keep offers whose StartDate is on or before 2024-07-01 and whose EndDate is on or after it. Show each offer's description, type and discount as a percentage. One row per offer, biggest discount first.
+Assumptions:
+- An offer counts as running on a day if that day falls between its StartDate and EndDate, inclusive.
+SQL:
+SELECT so.Description AS Offer,
+       so.Type AS OfferType,
+       so.DiscountPct * 100 AS DiscountPercent,
+       so.StartDate,
+       so.EndDate
+FROM Sales.SpecialOffer AS so
+WHERE so.StartDate <= '2024-07-01' AND so.EndDate >= '2024-07-01'
+ORDER BY so.DiscountPct DESC
+
+Example 3
+Question: How many of our finished products are still for sale in each color?
+Plan: Count rows in Production.Product that are finished goods and have no SellEndDate, grouped by Color. Products without a color get their own group. One row per color, most products first.
+Assumptions:
+- "Still for sale" means the product has no SellEndDate.
+- Only finished goods (FinishedGoodsFlag = 1) are products we sell.
+SQL:
+SELECT COALESCE(p.Color, 'No color') AS Color,
+       COUNT(*) AS Products
+FROM Production.Product AS p
+WHERE p.FinishedGoodsFlag = 1 AND p.SellEndDate IS NULL
+GROUP BY COALESCE(p.Color, 'No color')
+ORDER BY Products DESC
+
+Example 4
+Question: Which special offers were applied to more than 500 order lines in 2024, and how many different products did each cover?
+Plan: Start from Sales.SalesOrderDetail, join Sales.SalesOrderHeader to filter on 2024 order dates, and join Sales.SpecialOffer for the offer's description. Group by offer, count the order lines and the distinct products, and keep offers with more than 500 lines. One row per offer, most lines first.
+Assumptions: none
+SQL:
+SELECT so.Description AS Offer,
+       COUNT(*) AS OrderLines,
+       COUNT(DISTINCT d.ProductID) AS DistinctProducts
+FROM Sales.SalesOrderDetail AS d
+JOIN Sales.SalesOrderHeader AS h ON h.SalesOrderID = d.SalesOrderID
+JOIN Sales.SpecialOffer AS so ON so.SpecialOfferID = d.SpecialOfferID
+WHERE h.OrderDate >= '2024-01-01' AND h.OrderDate < '2025-01-01'
+GROUP BY so.SpecialOfferID, so.Description
+HAVING COUNT(*) > 500
+ORDER BY OrderLines DESC

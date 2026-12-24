@@ -1,0 +1,44 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Sales Assistant";
+}
+@Html.AntiForgeryToken()
+
+<div class="app">
+    <header class="topbar">
+        <div class="brand">
+            <div class="logo" aria-hidden="true">AW</div>
+            <div>
+                <h1>Sales Assistant</h1>
+                <p class="sub">Orders, revenue, products, customers, territories and inventory · data from May 30, 2022 to June 29, 2025</p>
+            </div>
+        </div>
+        <span class="mode @(Model.BusinessRulesOn ? "on" : "off")" title="Set Assistant:UseBusinessRules in appsettings.json">
+            Business rules @(Model.BusinessRulesOn ? "on" : "off")
+        </span>
+    </header>
+
+    <main id="thread" class="thread" aria-live="polite">
+        <section id="welcome" class="welcome">
+            <h2>Ask a question about the business</h2>
+            <p>I turn your question into a database query, run it with read-only access, and show you the answer with the SQL I used. If something looks wrong, flag it for an analyst.</p>
+            <div class="chips">
+                <button type="button" class="chip">Which shipping method handled the most orders in 2024?</button>
+                <button type="button" class="chip">How many products are still for sale in each category?</button>
+                <button type="button" class="chip">Which special offers were used most often in 2024?</button>
+            </div>
+        </section>
+    </main>
+
+    <form id="ask-form" class="composer" autocomplete="off">
+        <label for="question" class="visually-hidden">Your question</label>
+        <textarea id="question" rows="1" maxlength="1000" placeholder="Ask about sales, products, customers or inventory…"></textarea>
+        <button type="submit" id="send">Ask</button>
+    </form>
+    <p class="footnote">Read-only access · each question is answered on its own · model: @Model.ModelName</p>
+</div>
+
+@section Scripts {
+    <script src="~/js/chat.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,19 @@
+Sales.SalesOrderHeader: SalesOrderID int, RevisionNumber tinyint, OrderDate datetime, DueDate datetime, ShipDate datetime, Status tinyint, OnlineOrderFlag bit, SalesOrderNumber nvarchar(25), PurchaseOrderNumber nvarchar(25), AccountNumber nvarchar(15), CustomerID int, SalesPersonID int, TerritoryID int, BillToAddressID int, ShipToAddressID int, ShipMethodID int, CurrencyRateID int, SubTotal money, TaxAmt money, Freight money, TotalDue money, Comment nvarchar(128), ModifiedDate datetime
+Sales.SalesOrderDetail: SalesOrderID int, SalesOrderDetailID int, CarrierTrackingNumber nvarchar(25), OrderQty smallint, ProductID int, SpecialOfferID int, UnitPrice money, UnitPriceDiscount money, LineTotal numeric(38,6), ModifiedDate datetime
+Sales.Customer: CustomerID int, PersonID int, StoreID int, TerritoryID int, AccountNumber varchar(10), ModifiedDate datetime
+Sales.Store: BusinessEntityID int, Name nvarchar(50), SalesPersonID int, ModifiedDate datetime
+Sales.SalesTerritory: TerritoryID int, Name nvarchar(50), CountryRegionCode nvarchar(3), [Group] nvarchar(50), SalesYTD money, SalesLastYear money, CostYTD money, CostLastYear money, ModifiedDate datetime
+Sales.SalesPerson: BusinessEntityID int, TerritoryID int, SalesQuota money, SalesYTD money, SalesLastYear money, ModifiedDate datetime
+Sales.SalesReason: SalesReasonID int, Name nvarchar(50), ReasonType nvarchar(50), ModifiedDate datetime
+Sales.SalesOrderHeaderSalesReason: SalesOrderID int, SalesReasonID int, ModifiedDate datetime
+Sales.SpecialOffer: SpecialOfferID int, Description nvarchar(255), DiscountPct smallmoney, Type nvarchar(50), Category nvarchar(50), StartDate datetime, EndDate datetime, MinQty int, MaxQty int, ModifiedDate datetime
+Production.Product: ProductID int, Name nvarchar(50), ProductNumber nvarchar(25), MakeFlag bit, FinishedGoodsFlag bit, Color nvarchar(15), SafetyStockLevel smallint, ReorderPoint smallint, StandardCost money, ListPrice money, Size nvarchar(5), SizeUnitMeasureCode nchar(3), WeightUnitMeasureCode nchar(3), Weight decimal(8,2), DaysToManufacture int, ProductLine nchar(2), Class nchar(2), Style nchar(2), ProductSubcategoryID int, ProductModelID int, SellStartDate datetime, SellEndDate datetime, DiscontinuedDate datetime, ModifiedDate datetime
+Production.ProductSubcategory: ProductSubcategoryID int, ProductCategoryID int, Name nvarchar(50), ModifiedDate datetime
+Production.ProductCategory: ProductCategoryID int, Name nvarchar(50), ModifiedDate datetime
+Production.ProductInventory: ProductID int, LocationID smallint, Shelf nvarchar(10), Bin tinyint, Quantity smallint, ModifiedDate datetime
+Production.Location: LocationID smallint, Name nvarchar(50), CostRate smallmoney, Availability decimal(8,2), ModifiedDate datetime
+Person.Person: BusinessEntityID int, PersonType nchar(2), Title nvarchar(8), FirstName nvarchar(50), MiddleName nvarchar(50), LastName nvarchar(50), Suffix nvarchar(10), ModifiedDate datetime
+Person.Address: AddressID int, City nvarchar(30), StateProvinceID int, ModifiedDate datetime
+Person.StateProvince: StateProvinceID int, StateProvinceCode nchar(3), CountryRegionCode nvarchar(3), IsOnlyStateProvinceFlag bit, Name nvarchar(50), TerritoryID int, ModifiedDate datetime
+Person.CountryRegion: CountryRegionCode nvarchar(3), Name nvarchar(50), ModifiedDate datetime
+Purchasing.ShipMethod: ShipMethodID int, Name nvarchar(50), ShipBase money, ShipRate money, ModifiedDate datetime

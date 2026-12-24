@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+Logs/
+appsettings.Development.json
+AI_USE_LOG.md
